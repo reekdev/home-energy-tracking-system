@@ -1,0 +1,19 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ingestion-service
+  kafka:
+    bootstrap-servers:
+      - localhost:9094
+    template:
+      default-topic: energy-usage
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+simulation:
+  requests-per-interval: 1000
+  ingestion-endpoint: http://127.0.0.1:8085/api/v1/ingestion
+  parallel-threads: 10
